@@ -96,8 +96,10 @@ function render(data) {
   if(!data.totals) { if(data.error) text('sales-body',''); return; }
   renderToday(data.sales, pacificDay.format(Date.now()));
   const t=data.totals;
-  text('profit',money(t.net)); $('profit').classList.toggle('small',money(t.net).length>7);
-  text('receipt-profit',money(t.net)); text('revenue',money(t.gross)); text('fees',`−${money(t.fees)}`);
+  const grossRevenue = money(t.gross);
+  text('profit', grossRevenue);
+  $('profit').classList.toggle('small', grossRevenue.length > 7);
+  text('receipt-profit',money(t.net)); text('revenue',grossRevenue); text('fees',`−${money(t.fees)}`);
   text('revenue-math',`${t.count} × $570`); text('fee-math',`${t.affiliate_count} referral ${t.affiliate_count===1?'sale':'sales'} × 25% (after refunds)`);
   text('total-count',t.count); text('affiliate-count',t.affiliate_count); text('direct-count',t.other_count);
   $('adjustments').hidden=!(t.refunds+t.disputed);text('deductions',`−${money(t.refunds+t.disputed)}`);
